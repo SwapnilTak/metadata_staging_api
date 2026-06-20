@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: medallion-staging-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn staging_api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: API_KEY
+        sync: false
